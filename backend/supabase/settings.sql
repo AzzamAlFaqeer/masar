@@ -74,6 +74,8 @@ begin
     raise exception 'unknown provider';
   end if;
   oid := my_org();
+  -- idempotent: replace any previously saved key for this org (vault secret names are unique)
+  delete from vault.secrets where name = 'sms-' || oid::text;
   sid := vault.create_secret(p_api_key, 'sms-' || oid::text, 'SMS provider API key for org ' || oid::text);
   insert into org_settings (org_id, sms_provider, sms_sender_name, sms_credentials_secret_id)
   values (oid, p_provider, p_sender_name, sid)
