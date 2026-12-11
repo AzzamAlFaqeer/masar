@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.pub-cache/
+
+# Builds
+build/
+.next/
+out/
+.dart_tool/
+.packages
+
+# Secrets & env
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+
+# Flutter
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock~
+
+# Misc
+*.log
